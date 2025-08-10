@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vir Computers</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom right, #0f0f0f, #87ceeb);
+      color: white;
+    }
+
+    header {
+      background-color: #0c0c0c;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px #000;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #87ceeb;
+    }
+
+    .cart-icon {
+      position: relative;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .cart-icon::after {
+      content: attr(data-count);
+      position: absolute;
+      top: -10px;
+      right: -12px;
+      background: red;
+      color: white;
+      font-size: 12px;
+      border-radius: 50%;
+      padding: 2px 6px;
+    }
+
+    .container {
+      padding: 30px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .product {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 20px rgba(135, 206, 235, 0.5);
+    }
+
+    .product h3 {
+      margin: 0 0 10px 0;
+    }
+
+    .product p {
+      font-size: 20px;
+      color: #87ceeb;
+    }
+
+    .product button {
+      background-color: #87ceeb;
+      color: black;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .product button:hover {
+      background-color: #00bfff;
+      transform: scale(1.05);
+    }
+
+    #cart {
+      background-color: rgba(255, 255, 255, 0.08);
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.3);
+    }
+
+    #cart-items {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    #buyBtn {
+      background-color: #28a745;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    #buyBtn:hover {
+      background-color: #218838;
+    }
+
+    .cart-added {
+      animation: pop 0.5s ease-in-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Vir Computers</div>
+  <div class="cart-icon" id="cartIcon" data-count="0">🛒</div>
+</header>
+
+<div class="container">
+  <div class="product">
+    <h3>EvoFox Mouse</h3>
+    <p>₹300</p>
+    <button onclick="addToCart('EvoFox Mouse', 300)">Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <h3>Lenovo Mouse</h3>
+    <p>₹200</p>
+    <button onclick="addToCart('Lenovo Mouse', 200)">Add to Cart</button>
+  </div>
+
+  <div id="cart">
+    <h3>Your Cart</h3>
+    <ul id="cart-items"></ul>
+    <p><strong>Total:</strong> ₹<span id="total">0</span></p>
+    <button id="buyBtn" onclick="buyItems()">Buy</button>
+  </div>
+</div>
+
+<script>
+  const cart = [];
+  let total = 0;
+
+  function addToCart(product, price) {
+    cart.push({ product, price });
+    total += price;
+    updateCart();
+    updateCartCount();
+
+    const cartIcon = document.getElementById("cartIcon");
+    cartIcon.classList.add("cart-added");
+    setTimeout(() => cartIcon.classList.remove("cart-added"), 500);
+  }
+
+  function updateCart() {
+    const cartItems = document.getElementById("cart-items");
+    const totalDisplay = document.getElementById("total");
+    cartItems.innerHTML = "";
+    cart.forEach(item => {
+      const li = document.createElement("li");
+      li.innerText = `${item.product} - ₹${item.price}`;
+      cartItems.appendChild(li);
+    });
+    totalDisplay.innerText = total;
+  }
+
+  function updateCartCount() {
+    const cartIcon = document.getElementById("cartIcon");
+    cartIcon.setAttribute("data-count", cart.length);
+  }
+
+  function buyItems() {
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    const userNumber = prompt("📞 Enter your phone number to confirm order:");
+    if (!userNumber || userNumber.length < 10) {
+      alert("Invalid number. Please try again.");
+      return;
+    }
+
+    const items = cart.map(item => `${item.product} (₹${item.price})`).join(', ');
+    const msg = `🛍 New Order\nItems: ${items}\nTotal: ₹${total}\nUser Number: ${userNumber}`;
+
+    // WhatsApp message simulation
+    const whatsappURL = `https://wa.me/919172865309?text=${encodeURIComponent(msg)}`;
+    window.open(whatsappURL, '_blank');
+  }
+</script>
+
+</body>
+</html>
